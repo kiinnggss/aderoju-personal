@@ -18,16 +18,12 @@ import {
   Zap,
 } from "lucide-react";
 import {
-  BUILDS,
-  CAREER_TIMELINE,
-  CREDENTIALS,
   DISCIPLINES,
   HARDWARE_ECOSYSTEM,
-  METRICS,
-  PROFILE,
   type BuildCategory,
   type EngineeringBuild,
 } from "../data/personalData";
+import { useLivePortfolio } from "../data/useLivePortfolio";
 import { CircuitBlock } from "../components/CircuitBlock";
 import { SizingSandbox } from "../components/SizingSandbox";
 import type { CircuitControl } from "./SinglePagePersonal";
@@ -61,6 +57,13 @@ export function MultiPagePersonal({
   onNavigate,
   circuits,
 }: MultiPagePersonalProps) {
+  const {
+    profile: PROFILE,
+    metrics: METRICS,
+    builds: BUILDS,
+    milestones: CAREER_TIMELINE,
+    credentials: CREDENTIALS,
+  } = useLivePortfolio();
   const [activeCategory, setActiveCategory] = useState<"All" | BuildCategory>("All");
 
   // Full Engineering Build Log Detail Page
