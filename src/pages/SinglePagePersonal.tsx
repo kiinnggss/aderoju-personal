@@ -7,10 +7,10 @@ import {
   Building2,
   CheckCircle2,
   Cpu,
-  Linkedin,
   Mail,
   MapPin,
   MessageCircle,
+  PlayCircle,
   Sun,
   Wrench,
   Zap,
@@ -80,21 +80,21 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                   {PROFILE.subtitle} · {PROFILE.location}
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05] mb-4">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.06] mb-4">
                   {PROFILE.fullName}
                 </h1>
-                <p className="font-mono text-sm sm:text-base text-amber-400 mb-5">
+                <p className="font-mono text-xs sm:text-base text-amber-400 mb-5">
                   {PROFILE.title}
                 </p>
 
-                <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8">
+                <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-7">
                   {PROFILE.bio}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3.5">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                   <a
                     href="#sp-builds"
-                    className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400 transition"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400 transition"
                   >
                     Selected Builds
                     <ArrowRight className="h-4 w-4" />
@@ -103,14 +103,14 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                     href={PROFILE.companyUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-amber-500/60 hover:text-white transition"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-amber-500/60 hover:text-white transition"
                   >
                     Visit {PROFILE.companyName}
                     <ArrowUpRight className="h-4 w-4 text-amber-400" />
                   </a>
                   <a
                     href="#sp-contact"
-                    className="inline-flex items-center gap-1.5 px-3 py-3 text-sm font-medium text-slate-400 hover:text-white transition"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-sm font-medium text-slate-400 hover:text-white transition"
                   >
                     Connect
                   </a>
@@ -118,19 +118,19 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
               </div>
 
               <div className="lg:col-span-5">
-                <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B] shadow-2xl">
+                <div className="relative mx-auto max-w-[320px] sm:max-w-md lg:max-w-none rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B] shadow-2xl">
                   <img
-                    src="./images/real-hero-solar.jpg"
-                    alt="Solar power installation by Engr. Aderoju Oluwatosin Olawuyi"
-                    className="w-full aspect-[4/3] object-cover"
+                    src={portraitUrl}
+                    alt={PROFILE.fullName}
+                    className="w-full aspect-[4/5] object-cover object-top"
                   />
-                  <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/10 bg-[#090D12]/90 backdrop-blur-md p-3.5 flex items-center justify-between gap-3">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
-                        Aderoju Energy Systems LTD
+                  <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/10 bg-[#090D12]/90 backdrop-blur-md p-3 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-amber-400 truncate">
+                        Founder &amp; CEO
                       </p>
-                      <p className="text-xs sm:text-sm font-semibold text-white">
-                        Hybrid, Off-Grid &amp; On-Grid Solar Engineering
+                      <p className="text-xs font-semibold text-white truncate">
+                        {PROFILE.companyName}
                       </p>
                     </div>
                     <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 font-mono text-[10px] text-emerald-300 shrink-0">
@@ -257,11 +257,11 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                   onClick={() => setSelectedBuild(build)}
                   className="group cursor-pointer rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-slate-400 hover:shadow-lg transition"
                 >
-                  <div className="aspect-[16/10] bg-slate-900 overflow-hidden relative">
+                  <div className="aspect-[4/4] sm:aspect-[4/3] bg-slate-900 overflow-hidden relative">
                     <img
                       src={build.image}
                       alt={build.title}
-                      className="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"
+                      className="h-full w-full object-cover object-center group-hover:scale-[1.03] transition duration-500"
                     />
                     <span className="absolute top-3 left-3 rounded bg-slate-950/90 px-2.5 py-1 font-mono text-[10px] uppercase text-amber-400">
                       {build.category} · {build.year}
@@ -395,32 +395,13 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
               </div>
 
               <div className="lg:col-span-5 space-y-6">
-                {portraitUrl ? (
-                  <div className="rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B]">
-                    <img
-                      src={portraitUrl}
-                      alt={PROFILE.fullName}
-                      className="w-full aspect-[4/5] object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className="rounded-2xl border border-dashed border-slate-700 bg-[#0E141B] p-6 flex items-center gap-4">
-                    <div className="h-14 w-14 rounded-xl border border-amber-500/30 bg-amber-500/10 flex items-center justify-center font-display text-lg font-bold text-amber-400 shrink-0">
-                      EA
-                    </div>
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
-                        Portrait Slot
-                      </p>
-                      <p className="text-sm font-semibold text-white">
-                        {PROFILE.fullName} · Real Headshot
-                      </p>
-                      <p className="text-xs text-slate-400 mt-0.5">
-                        Upload your headshot in the Admin Studio to display it here.
-                      </p>
-                    </div>
-                  </div>
-                )}
+                <div className="rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B]">
+                  <img
+                    src="./images/real-hero-solar.jpg"
+                    alt="Solar field installation by Aderoju Energy Systems LTD"
+                    className="w-full aspect-[4/4] object-cover"
+                  />
+                </div>
 
                 <div className="rounded-2xl border border-slate-800 bg-[#0E141B] p-6">
                   <div className="flex items-center gap-2 text-amber-400 mb-4">
@@ -487,10 +468,10 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400 transition"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400 transition"
                   >
                     <Mail className="h-4 w-4" />
                     {PROFILE.email}
@@ -499,19 +480,19 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                     href={`https://wa.me/${PROFILE.whatsappNumber}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/20 transition"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-300 hover:bg-emerald-500/20 transition"
                   >
                     <MessageCircle className="h-4 w-4" />
                     WhatsApp
                   </a>
                   <a
-                    href={PROFILE.linkedinUrl}
+                    href={PROFILE.tiktokUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-sm font-semibold text-slate-200 hover:border-slate-500 transition"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-sm font-semibold text-slate-200 hover:border-amber-500/60 transition"
                   >
-                    <Linkedin className="h-4 w-4" />
-                    LinkedIn
+                    <PlayCircle className="h-4 w-4 text-amber-400" />
+                    TikTok ({PROFILE.tiktokHandle})
                   </a>
                 </div>
               </div>

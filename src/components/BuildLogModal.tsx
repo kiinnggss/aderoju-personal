@@ -27,8 +27,8 @@ export function BuildLogModal({ build, onClose }: BuildLogModalProps) {
           <X className="h-5 w-5" />
         </button>
 
-        <div className="aspect-[16/9] w-full overflow-hidden bg-slate-950">
-          <img src={build.image} alt={build.title} className="h-full w-full object-cover" />
+        <div className="aspect-[4/4] sm:aspect-[4/3] max-h-[420px] w-full overflow-hidden bg-slate-950">
+          <img src={build.image} alt={build.title} className="h-full w-full object-cover object-center" />
         </div>
 
         <div className="p-6 sm:p-8">
