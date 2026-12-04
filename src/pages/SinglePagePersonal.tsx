@@ -47,6 +47,7 @@ const CATEGORIES: Array<"All" | BuildCategory> = [
 export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
   const {
     profile: PROFILE,
+    portraitUrl,
     metrics: METRICS,
     builds: BUILDS,
     milestones: CAREER_TIMELINE,
@@ -394,22 +395,32 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
               </div>
 
               <div className="lg:col-span-5 space-y-6">
-                <div className="rounded-2xl border border-dashed border-slate-700 bg-[#0E141B] p-6 flex items-center gap-4">
-                  <div className="h-14 w-14 rounded-xl border border-amber-500/30 bg-amber-500/10 flex items-center justify-center font-display text-lg font-bold text-amber-400 shrink-0">
-                    EA
+                {portraitUrl ? (
+                  <div className="rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B]">
+                    <img
+                      src={portraitUrl}
+                      alt={PROFILE.fullName}
+                      className="w-full aspect-[4/5] object-cover"
+                    />
                   </div>
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
-                      Portrait Slot
-                    </p>
-                    <p className="text-sm font-semibold text-white">
-                      {PROFILE.fullName} · Real Headshot
-                    </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      Reserved for your actual site portrait or studio headshot.
-                    </p>
+                ) : (
+                  <div className="rounded-2xl border border-dashed border-slate-700 bg-[#0E141B] p-6 flex items-center gap-4">
+                    <div className="h-14 w-14 rounded-xl border border-amber-500/30 bg-amber-500/10 flex items-center justify-center font-display text-lg font-bold text-amber-400 shrink-0">
+                      EA
+                    </div>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
+                        Portrait Slot
+                      </p>
+                      <p className="text-sm font-semibold text-white">
+                        {PROFILE.fullName} · Real Headshot
+                      </p>
+                      <p className="text-xs text-slate-400 mt-0.5">
+                        Upload your headshot in the Admin Studio to display it here.
+                      </p>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <div className="rounded-2xl border border-slate-800 bg-[#0E141B] p-6">
                   <div className="flex items-center gap-2 text-amber-400 mb-4">

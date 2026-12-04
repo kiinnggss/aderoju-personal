@@ -36,6 +36,7 @@ interface CmsStateRaw {
     title?: string;
     location?: string;
     bio?: string;
+    portraitUrl?: string;
     email?: string;
     phone?: string;
     companyName?: string;
@@ -58,6 +59,7 @@ interface CmsStateRaw {
 
 export interface LivePortfolioData {
   profile: typeof PROFILE;
+  portraitUrl: string;
   metrics: typeof METRICS;
   builds: EngineeringBuild[];
   milestones: CareerMilestone[];
@@ -71,6 +73,7 @@ function readLiveData(): LivePortfolioData {
     if (!raw) {
       return {
         profile: PROFILE,
+        portraitUrl: "",
         metrics: METRICS,
         builds: BUILDS,
         milestones: CAREER_TIMELINE,
@@ -156,6 +159,7 @@ function readLiveData(): LivePortfolioData {
 
     return {
       profile,
+      portraitUrl: p.portraitUrl || "",
       metrics,
       builds: builds.length > 0 ? builds : BUILDS,
       milestones,
@@ -165,6 +169,7 @@ function readLiveData(): LivePortfolioData {
   } catch {
     return {
       profile: PROFILE,
+      portraitUrl: "",
       metrics: METRICS,
       builds: BUILDS,
       milestones: CAREER_TIMELINE,
