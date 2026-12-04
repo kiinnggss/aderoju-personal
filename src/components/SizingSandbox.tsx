@@ -88,36 +88,105 @@ export function SizingSandbox() {
     const tiers = [1.5, 2.5, 3.5, 5, 8, 10, 12, 15, 20, 30];
     const inverterKva = peakWatts === 0 ? 0 : tiers.find((t) => t >= kvaRaw * 1.15) ?? 30;
 
+    // Voltage-accurate bus selection matching real solar engineering practice
+    let busVoltage = 48;
+    let busLabel = "48V DC";
+    let phaseLabel = "1-Phase 230V Hybrid";
+    let moduleKwh = 5.12;
+    let usablePerModule = 4.2;
+
+    if (inverterKva === 0) {
+      busVoltage = 0;
+      busLabel = "-";
+      phaseLabel = "Select loads";
+      moduleKwh = 0;
+      usablePerModule = 1;
+    } else if (inverterKva <= 1.5) {
+      busVoltage = 12;
+      busLabel = "12V DC";
+      phaseLabel = "1-Phase 230V Inverter";
+      moduleKwh = 1.28;
+      usablePerModule = 1.05;
+    } else if (inverterKva <= 3.5) {
+      busVoltage = 24;
+      busLabel = "24V DC";
+      phaseLabel = "1-Phase 230V Hybrid";
+      moduleKwh = 2.56;
+      usablePerModule = 2.1;
+    } else if (inverterKva <= 12) {
+      busVoltage = 48;
+      busLabel = "48V DC";
+      phaseLabel = "1-Phase 230V Hybrid";
+      moduleKwh = 5.12;
+      usablePerModule = 4.2;
+    } else if (inverterKva === 15) {
+      busVoltage = 48;
+      busLabel = "48V DC";
+      phaseLabel = "3-Phase 400V Hybrid";
+      moduleKwh = 5.12;
+      usablePerModule = 4.2;
+    } else {
+      busVoltage = 256;
+      busLabel = "HV DC (256V+)";
+      phaseLabel = "3-Phase 400V HV Hybrid";
+      moduleKwh = 5.12;
+      usablePerModule = 4.3;
+    }
+
     const kwhNeeded = (avgWatts * backupHours) / 1000;
-    const batteryModules = peakWatts === 0 ? 0 : Math.max(1, Math.ceil(kwhNeeded / 4.2));
-    const batteryKwh = Number((batteryModules * 5.12).toFixed(2));
+    const batteryModules =
+      peakWatts === 0 ? 0 : Math.max(1, Math.ceil(kwhNeeded / usablePerModule));
+    const batteryKwh = Number((batteryModules * moduleKwh).toFixed(2));
 
     const panelCount =
-      peakWatts === 0 ? 0 : Math.max(4, Math.ceil((batteryKwh * 1000) / (550 * 4.5 * 0.78)));
+      peakWatts === 0
+        ? 0
+        : Math.max(
+            inverterKva <= 1.5 ? 2 : 4,
+            Math.ceil((batteryKwh * 1000) / (550 * 4.5 * 0.78))
+          );
     const solarKwp = Number(((panelCount * 550) / 1000).toFixed(1));
 
-    const dcCurrentA = inverterKva === 0 ? 0 : Math.round((inverterKva * 1000 * 0.8) / 48);
-    const cableGauge =
-      dcCurrentA === 0
-        ? "-"
-        : dcCurrentA <= 80
-          ? "25 mm² Cu"
-          : dcCurrentA <= 140
-            ? "35 mm² Cu"
-            : "50 mm² Cu";
+    const dcCurrentA =
+      busVoltage === 0 ? 0 : Math.round((inverterKva * 1000 * 0.8) / busVoltage);
 
-    const clipboardText = `Aderoju Engineering Sizing Sandbox | Peak: ${peakWatts}W (0.78 diversity: ${avgWatts}W) | Backup: ${backupHours}h | Inverter: ${inverterKva} kVA Hybrid | Storage: ${batteryKwh} kWh LiFePO4 (${batteryModules}x 5.12 kWh 48V) | Solar: ${panelCount}x 550W (${solarKwp} kWp) | Est. DC Bus: ${dcCurrentA}A (${cableGauge})`;
+    let cableGauge = "-";
+    let dcBreaker = "-";
+    if (dcCurrentA > 0) {
+      if (busVoltage >= 200) {
+        cableGauge = dcCurrentA <= 70 ? "16 mm² HV Cu" : "25 mm² HV Cu";
+        dcBreaker = `${Math.ceil((dcCurrentA * 1.25) / 10) * 10}A HV DC`;
+      } else if (dcCurrentA <= 85) {
+        cableGauge = "25 mm² Cu";
+        dcBreaker = "100A DC MCCB";
+      } else if (dcCurrentA <= 130) {
+        cableGauge = "35 mm² Cu";
+        dcBreaker = "160A DC MCCB";
+      } else if (dcCurrentA <= 185) {
+        cableGauge = "50 mm² Cu";
+        dcBreaker = "200A DC MCCB";
+      } else {
+        cableGauge = "70 mm² Cu (Parallel)";
+        dcBreaker = "250A DC MCCB";
+      }
+    }
+
+    const clipboardText = `Aderoju Engineering Sizing Sandbox | Peak: ${peakWatts}W (0.78 diversity: ${avgWatts}W) | Backup: ${backupHours}h | Inverter: ${inverterKva} kVA (${phaseLabel}) | Storage: ${batteryKwh} kWh LiFePO4 (${batteryModules}x ${moduleKwh} kWh · ${busLabel}) | Solar: ${panelCount}x 550W (${solarKwp} kWp) | DC Bus: ${dcCurrentA}A · ${cableGauge} · ${dcBreaker}`;
 
     return {
       peakWatts,
       avgWatts,
       inverterKva,
+      busLabel,
+      phaseLabel,
+      moduleKwh,
       batteryModules,
       batteryKwh,
       panelCount,
       solarKwp,
       dcCurrentA,
       cableGauge,
+      dcBreaker,
       clipboardText,
     };
   }, [quantities, backupHours]);
@@ -144,7 +213,7 @@ export function SizingSandbox() {
               Engineering Sandbox
             </p>
             <h3 className="text-base sm:text-lg font-bold text-white">
-              How I Size a 48V Hybrid Solar System
+              How I Size Hybrid Solar &amp; Inverter Systems
             </h3>
           </div>
         </div>
@@ -237,9 +306,15 @@ export function SizingSandbox() {
 
         <div className="lg:col-span-5 p-6 sm:p-7 bg-[#090D12] flex flex-col justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-slate-400 mb-4">
-              Computed Architecture
-            </p>
+            <div className="flex items-center justify-between mb-4">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
+                Computed Architecture
+              </p>
+              <span className="rounded bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-300">
+                {spec.busLabel}
+              </span>
+            </div>
+
             <div className="grid grid-cols-2 gap-3 mb-4">
               <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
                 <div className="flex items-center gap-1.5 text-amber-400 text-xs mb-1">
@@ -262,7 +337,7 @@ export function SizingSandbox() {
                 <p className="font-mono text-lg font-bold text-white">
                   {spec.inverterKva} kVA
                 </p>
-                <p className="font-mono text-[10px] text-slate-500">48V Hybrid Pure Sine</p>
+                <p className="font-mono text-[10px] text-slate-500">{spec.phaseLabel}</p>
               </div>
 
               <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
@@ -272,7 +347,7 @@ export function SizingSandbox() {
                 </div>
                 <p className="font-mono text-lg font-bold text-white">{spec.batteryKwh} kWh</p>
                 <p className="font-mono text-[10px] text-slate-500">
-                  {spec.batteryModules} × 5.12 kWh
+                  {spec.batteryModules} × {spec.moduleKwh} kWh
                 </p>
               </div>
 
@@ -288,11 +363,17 @@ export function SizingSandbox() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 font-mono text-xs text-slate-300 flex items-center justify-between mb-5">
-              <span className="text-slate-400">48V DC Bus / Cable</span>
-              <span className="text-amber-300 font-semibold">
-                {spec.dcCurrentA}A · {spec.cableGauge}
-              </span>
+            <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 font-mono text-xs text-slate-300 space-y-1.5 mb-5">
+              <div className="flex items-center justify-between">
+                <span className="text-slate-400">DC Bus &amp; Cable</span>
+                <span className="text-amber-300 font-semibold">
+                  {spec.dcCurrentA}A · {spec.cableGauge}
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-400">DC Protection</span>
+                <span className="text-slate-200">{spec.dcBreaker}</span>
+              </div>
             </div>
           </div>
 

@@ -272,12 +272,25 @@ export function MultiPagePersonal({
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className="rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B] shadow-2xl">
+                  <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B] shadow-2xl">
                     <img
-                      src="./images/founder-aderoju.jpg"
-                      alt="Engr. Aderoju"
-                      className="w-full aspect-[4/5] object-cover"
+                      src="./images/hero-inverter-wall.jpg"
+                      alt="10 kVA hybrid solar inverter wall installation"
+                      className="w-full aspect-[4/3] object-cover"
                     />
+                    <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/10 bg-[#090D12]/90 backdrop-blur-md p-3 flex items-center justify-between gap-2">
+                      <div>
+                        <p className="font-mono text-[10px] uppercase text-amber-400">
+                          Signature Build · Lekki
+                        </p>
+                        <p className="text-xs font-semibold text-white">
+                          10 kVA Hybrid · 15.36 kWh LiFePO4
+                        </p>
+                      </div>
+                      <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+                        6.6 kWp
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -348,19 +361,19 @@ export function MultiPagePersonal({
           energized={circuits.isEnergized("mp-home-builds")}
           active={circuits.isActive("mp-home-builds")}
         >
-          <section className="py-16 bg-[#090D12] border-t border-slate-800">
+          <section className="py-16 bg-[#F4F5F7] text-slate-950 border-y border-slate-200">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
               <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-widest text-amber-400 mb-2">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-700 mb-2">
                     Selected Builds
                   </p>
-                  <h2 className="text-3xl font-bold text-white">Recent field logs</h2>
+                  <h2 className="text-3xl font-bold text-slate-950">Recent field logs</h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => onNavigate("builds")}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 hover:text-amber-300 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-950 hover:text-amber-700 cursor-pointer"
                 >
                   View all builds
                   <ArrowRight className="h-4 w-4" />
@@ -372,9 +385,9 @@ export function MultiPagePersonal({
                   <article
                     key={b.slug}
                     onClick={() => onNavigate("builds", b.slug)}
-                    className="group cursor-pointer rounded-2xl border border-slate-800 bg-[#0E141B] overflow-hidden hover:border-amber-500/50 transition"
+                    className="group cursor-pointer rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-slate-400 hover:shadow-md transition"
                   >
-                    <div className="aspect-[16/10] bg-slate-950 overflow-hidden">
+                    <div className="aspect-[16/10] bg-slate-900 overflow-hidden">
                       <img
                         src={b.image}
                         alt={b.title}
@@ -382,13 +395,13 @@ export function MultiPagePersonal({
                       />
                     </div>
                     <div className="p-5">
-                      <p className="font-mono text-[11px] text-amber-400 mb-1">
+                      <p className="font-mono text-[11px] font-semibold text-amber-700 mb-1">
                         {b.inverterSpec} · {b.storageSpec}
                       </p>
-                      <h3 className="font-bold text-white group-hover:text-amber-300 transition mb-1.5">
+                      <h3 className="font-bold text-slate-950 group-hover:text-amber-700 transition mb-1.5">
                         {b.title}
                       </h3>
-                      <p className="text-xs text-slate-400">{b.role}</p>
+                      <p className="text-xs text-slate-500">{b.role}</p>
                     </div>
                   </article>
                 ))}
@@ -469,7 +482,7 @@ export function MultiPagePersonal({
           energized={circuits.isEnergized("mp-builds-grid")}
           active={circuits.isActive("mp-builds-grid")}
         >
-          <section className="py-14 bg-[#0C1118] border-t border-slate-800">
+          <section className="py-14 bg-[#F4F5F7] text-slate-950 border-t border-slate-200">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
               <div className="flex flex-wrap gap-2 mb-8">
                 {CATEGORIES.map((cat) => (
@@ -479,8 +492,8 @@ export function MultiPagePersonal({
                     onClick={() => setActiveCategory(cat)}
                     className={`rounded-lg px-3.5 py-2 font-mono text-xs transition cursor-pointer ${
                       activeCategory === cat
-                        ? "bg-amber-500 text-slate-950 font-semibold"
-                        : "border border-slate-800 bg-[#090D12] text-slate-300 hover:border-slate-600"
+                        ? "bg-slate-950 text-white font-semibold"
+                        : "border border-slate-300 bg-white text-slate-700 hover:border-slate-500"
                     }`}
                   >
                     {cat}
@@ -493,47 +506,49 @@ export function MultiPagePersonal({
                   <article
                     key={build.slug}
                     onClick={() => onNavigate("builds", build.slug)}
-                    className="group cursor-pointer rounded-2xl border border-slate-800 bg-[#090D12] overflow-hidden hover:border-amber-500/50 transition"
+                    className="group cursor-pointer rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-slate-400 hover:shadow-lg transition"
                   >
-                    <div className="aspect-[16/10] bg-slate-950 overflow-hidden relative">
+                    <div className="aspect-[16/10] bg-slate-900 overflow-hidden relative">
                       <img
                         src={build.image}
                         alt={build.title}
                         className="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"
                       />
-                      <span className="absolute top-3 left-3 rounded bg-[#090D12]/90 border border-slate-700 px-2.5 py-1 font-mono text-[10px] uppercase text-amber-400">
+                      <span className="absolute top-3 left-3 rounded bg-slate-950/90 px-2.5 py-1 font-mono text-[10px] uppercase text-amber-400">
                         {build.category} · {build.year}
                       </span>
                     </div>
                     <div className="p-6">
-                      <p className="font-mono text-xs text-amber-300 mb-1.5">{build.role}</p>
-                      <h2 className="text-xl font-bold text-white group-hover:text-amber-300 transition mb-2">
+                      <p className="font-mono text-xs font-semibold text-amber-700 mb-1.5">
+                        {build.role}
+                      </p>
+                      <h2 className="text-xl font-bold text-slate-950 group-hover:text-amber-700 transition mb-2">
                         {build.title}
                       </h2>
-                      <p className="text-sm text-slate-400 mb-5">{build.summary}</p>
-                      <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-800 bg-[#0E141B] p-3 font-mono text-xs mb-4">
+                      <p className="text-sm text-slate-600 mb-5">{build.summary}</p>
+                      <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs mb-4">
                         <div>
-                          <span className="block text-[10px] uppercase text-slate-500">
+                          <span className="block text-[10px] uppercase text-slate-400">
                             Inverter
                           </span>
-                          <span className="font-semibold text-white">{build.inverterSpec}</span>
+                          <span className="font-semibold text-slate-900">{build.inverterSpec}</span>
                         </div>
                         <div>
-                          <span className="block text-[10px] uppercase text-slate-500">
+                          <span className="block text-[10px] uppercase text-slate-400">
                             Storage
                           </span>
-                          <span className="font-semibold text-white">{build.storageSpec}</span>
+                          <span className="font-semibold text-slate-900">{build.storageSpec}</span>
                         </div>
                         <div>
-                          <span className="block text-[10px] uppercase text-slate-500">
+                          <span className="block text-[10px] uppercase text-slate-400">
                             Outcome
                           </span>
-                          <span className="font-semibold text-emerald-400">
+                          <span className="font-semibold text-emerald-700">
                             {build.outcomeMetric}
                           </span>
                         </div>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase text-amber-400">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase text-slate-950 group-hover:text-amber-700">
                         Read build log <ArrowRight className="h-3.5 w-3.5" />
                       </span>
                     </div>

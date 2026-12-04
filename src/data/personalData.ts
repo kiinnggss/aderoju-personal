@@ -223,7 +223,7 @@ export const BUILDS: EngineeringBuild[] = [
     location: "Bodija, Ibadan",
     category: "Inverters",
     year: "2025",
-    image: "./images/hero-inverter-wall.jpg",
+    image: "./images/project-5kva-compact.jpg",
     inverterSpec: "5 kVA Hybrid",
     storageSpec: "5.12 kWh LiFePO4",
     solarSpec: "6 × 550W (3.3 kWp)",

@@ -116,21 +116,21 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
               <div className="lg:col-span-5">
                 <div className="relative rounded-2xl overflow-hidden border border-slate-800 bg-[#0E141B] shadow-2xl">
                   <img
-                    src="./images/founder-aderoju.jpg"
-                    alt="Engr. Aderoju on site with clamp multimeter"
-                    className="w-full aspect-[4/5] object-cover"
+                    src="./images/hero-inverter-wall.jpg"
+                    alt="Symmetrical 10 kVA hybrid solar inverter and lithium battery wall installation"
+                    className="w-full aspect-[4/3] object-cover"
                   />
                   <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/10 bg-[#090D12]/90 backdrop-blur-md p-3.5 flex items-center justify-between gap-3">
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
-                        Principal Engineer
+                        Signature Build · Lekki Phase 1
                       </p>
                       <p className="text-xs sm:text-sm font-semibold text-white">
-                        Hybrid Solar · LiFePO4 · 3-Phase
+                        10 kVA Dual-MPPT Hybrid · 15.36 kWh LiFePO4
                       </p>
                     </div>
-                    <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-                      9+ YRS
+                    <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 font-mono text-[10px] text-emerald-300 shrink-0">
+                      6.6 kWp
                     </span>
                   </div>
                 </div>
@@ -209,21 +209,21 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
         </section>
       </CircuitBlock>
 
-      {/* Selected Builds (Engineer's Project Log) */}
+      {/* Selected Builds — Crisp Light Editorial Band for Visual Contrast */}
       <CircuitBlock
         circuitId="sp-builds"
         circuitCode="CKT-03 · BUILD LOG"
         energized={circuits.isEnergized("sp-builds")}
         active={circuits.isActive("sp-builds")}
       >
-        <section id="sp-builds" className="py-16 sm:py-20 bg-[#090D12] border-t border-slate-800/90">
+        <section id="sp-builds" className="py-16 sm:py-20 bg-[#F4F5F7] text-slate-950 border-y border-slate-200">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div className="max-w-xl">
-                <p className="font-mono text-xs uppercase tracking-widest text-amber-400 mb-2">
+                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-700 mb-2">
                   Selected Engineering Builds
                 </p>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white">
+                <h2 className="text-3xl sm:text-4xl font-bold text-slate-950">
                   Field logs and commissioned architectures.
                 </h2>
               </div>
@@ -236,8 +236,8 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                     onClick={() => setActiveCategory(cat)}
                     className={`rounded-lg px-3.5 py-2 font-mono text-xs transition cursor-pointer ${
                       activeCategory === cat
-                        ? "bg-amber-500 text-slate-950 font-semibold"
-                        : "border border-slate-800 bg-[#0E141B] text-slate-300 hover:border-slate-600"
+                        ? "bg-slate-950 text-white font-semibold"
+                        : "border border-slate-300 bg-white text-slate-700 hover:border-slate-500"
                     }`}
                   >
                     {cat}
@@ -251,61 +251,61 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                 <article
                   key={build.slug}
                   onClick={() => setSelectedBuild(build)}
-                  className="group cursor-pointer rounded-2xl border border-slate-800 bg-[#0E141B] overflow-hidden hover:border-amber-500/50 transition"
+                  className="group cursor-pointer rounded-2xl border border-slate-200 bg-white overflow-hidden hover:border-slate-400 hover:shadow-lg transition"
                 >
-                  <div className="aspect-[16/10] bg-slate-950 overflow-hidden relative">
+                  <div className="aspect-[16/10] bg-slate-900 overflow-hidden relative">
                     <img
                       src={build.image}
                       alt={build.title}
                       className="h-full w-full object-cover group-hover:scale-[1.03] transition duration-500"
                     />
-                    <span className="absolute top-3 left-3 rounded bg-[#090D12]/90 border border-slate-700 px-2.5 py-1 font-mono text-[10px] uppercase text-amber-400">
+                    <span className="absolute top-3 left-3 rounded bg-slate-950/90 px-2.5 py-1 font-mono text-[10px] uppercase text-amber-400">
                       {build.category} · {build.year}
                     </span>
                   </div>
 
                   <div className="p-6">
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-400 mb-2">
-                      <span className="font-mono text-amber-300/90">{build.role}</span>
+                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-2">
+                      <span className="font-mono font-semibold text-amber-700">{build.role}</span>
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="h-3.5 w-3.5" />
                         {build.location}
                       </span>
                     </div>
 
-                    <h3 className="text-xl font-bold text-white group-hover:text-amber-300 transition mb-2">
+                    <h3 className="text-xl font-bold text-slate-950 group-hover:text-amber-700 transition mb-2">
                       {build.title}
                     </h3>
-                    <p className="text-sm text-slate-400 mb-5">{build.summary}</p>
+                    <p className="text-sm text-slate-600 mb-5">{build.summary}</p>
 
-                    <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-800 bg-[#090D12] p-3 font-mono text-xs mb-4">
+                    <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs mb-4">
                       <div>
-                        <span className="block text-[10px] uppercase text-slate-500">
+                        <span className="block text-[10px] uppercase text-slate-400">
                           Inverter
                         </span>
-                        <span className="font-semibold text-slate-100">
+                        <span className="font-semibold text-slate-900">
                           {build.inverterSpec}
                         </span>
                       </div>
                       <div>
-                        <span className="block text-[10px] uppercase text-slate-500">
+                        <span className="block text-[10px] uppercase text-slate-400">
                           Storage
                         </span>
-                        <span className="font-semibold text-slate-100">
+                        <span className="font-semibold text-slate-900">
                           {build.storageSpec}
                         </span>
                       </div>
                       <div>
-                        <span className="block text-[10px] uppercase text-slate-500">
+                        <span className="block text-[10px] uppercase text-slate-400">
                           Outcome
                         </span>
-                        <span className="font-semibold text-emerald-400">
+                        <span className="font-semibold text-emerald-700">
                           {build.outcomeMetric}
                         </span>
                       </div>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-amber-400 group-hover:text-amber-300">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider font-semibold text-slate-950 group-hover:text-amber-700">
                       Open engineering log
                       <ArrowRight className="h-3.5 w-3.5" />
                     </span>
@@ -391,6 +391,23 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
               </div>
 
               <div className="lg:col-span-5 space-y-6">
+                <div className="rounded-2xl border border-dashed border-slate-700 bg-[#0E141B] p-6 flex items-center gap-4">
+                  <div className="h-14 w-14 rounded-xl border border-amber-500/30 bg-amber-500/10 flex items-center justify-center font-display text-lg font-bold text-amber-400 shrink-0">
+                    EA
+                  </div>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
+                      Portrait Slot
+                    </p>
+                    <p className="text-sm font-semibold text-white">
+                      {PROFILE.fullName} · Real Headshot
+                    </p>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      Reserved for your actual site portrait or studio headshot.
+                    </p>
+                  </div>
+                </div>
+
                 <div className="rounded-2xl border border-slate-800 bg-[#0E141B] p-6">
                   <div className="flex items-center gap-2 text-amber-400 mb-4">
                     <Award className="h-4 w-4" />
