@@ -28,7 +28,14 @@ export function BuildLogModal({ build, onClose }: BuildLogModalProps) {
         </button>
 
         <div className="aspect-[4/4] sm:aspect-[4/3] max-h-[420px] w-full overflow-hidden bg-slate-950">
-          <img src={build.image} alt={build.title} className="h-full w-full object-cover object-center" />
+          <img
+            src={build.image}
+            alt={build.title}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            className="h-full w-full object-cover object-center"
+          />
         </div>
 
         <div className="p-6 sm:p-8">
