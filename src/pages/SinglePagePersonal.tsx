@@ -97,7 +97,7 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                   {PROFILE.title} · Field-Commissioned Since 2018
                 </p>
 
-                <p className="text-sm sm:text-base lg:text-[17px] text-slate-300 leading-relaxed max-w-2xl mb-8">
+                <p className="text-sm sm:text-base lg:text-[17px] text-slate-300 leading-relaxed max-w-[64ch] mb-8">
                   {PROFILE.bio}
                 </p>
 
@@ -347,7 +347,7 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                     <div>
                       <div className="grid grid-cols-3 gap-2 rounded-xl border border-stone-200 bg-stone-50 p-3 font-mono text-xs mb-4">
                         <div>
-                          <span className="block text-[10px] uppercase text-slate-400">
+                          <span className="block text-[10px] uppercase text-slate-600">
                             Inverter
                           </span>
                           <span className="font-semibold text-slate-900">
@@ -355,7 +355,7 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                           </span>
                         </div>
                         <div>
-                          <span className="block text-[10px] uppercase text-slate-400">
+                          <span className="block text-[10px] uppercase text-slate-600">
                             Storage
                           </span>
                           <span className="font-semibold text-slate-900">
@@ -363,7 +363,7 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                           </span>
                         </div>
                         <div>
-                          <span className="block text-[10px] uppercase text-slate-400">
+                          <span className="block text-[10px] uppercase text-slate-600">
                             Outcome
                           </span>
                           <span className="font-semibold text-emerald-700">
@@ -429,7 +429,7 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                 <h2 className="text-4xl sm:text-5xl font-extrabold uppercase text-white leading-[1.02] mb-4">
                   Eight+ years in the field, from panels to full hybrid plants.
                 </h2>
-                <p className="text-sm sm:text-base text-slate-400 leading-relaxed mb-10">
+                <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-[64ch] mb-10">
                   {PROFILE.extendedBio}
                 </p>
 
