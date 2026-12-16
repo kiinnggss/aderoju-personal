@@ -223,49 +223,50 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#06090D] text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#070A0F] text-slate-100">
       <StudioChrome />
 
       <header
-        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        className={`sticky top-0 z-50 border-b transition-all duration-200 ease-out ${
           isScrolled
-            ? "border-amber-500/30 bg-[#06090D]/80 backdrop-blur-xl shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
-            : "border-white/10 bg-[#06090D]/95 backdrop-blur-md"
+            ? "border-white/12 bg-[#070A0F]/88 backdrop-blur-xl"
+            : "border-white/8 bg-[#070A0F]/95 backdrop-blur-md"
         }`}
       >
         <div
-          className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-all duration-300 ${
-            isScrolled ? "min-h-[56px]" : "min-h-[70px]"
+          className={`mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-all duration-200 ease-out ${
+            isScrolled ? "min-h-[56px]" : "min-h-[68px]"
           }`}
         >
-          <a href="#sp-top" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="h-8 w-8 rounded-md bg-amber-500 text-slate-950 flex items-center justify-center shadow-[0_0_20px_rgba(245,158,11,0.35)]">
-              <Zap className="h-4 w-4 fill-current" />
-            </div>
+          <a href="#sp-top" className="flex items-center gap-2 shrink-0">
+            <Zap className="h-4 w-4 text-[#EAB308] fill-current" />
             <div>
-              <span className="block font-display text-base font-extrabold uppercase tracking-wide text-white leading-none">
+              <span className="block font-display text-lg font-extrabold uppercase tracking-wide text-white leading-none">
                 {profile.name}
               </span>
-              <span className="block font-mono text-[9.5px] uppercase tracking-widest text-amber-400/90 mt-0.5">
+              <span className="block text-[11px] text-slate-400 leading-none mt-0.5">
                 Solar &amp; Electrical Engineer
               </span>
             </div>
           </a>
 
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-6" aria-label="Primary">
             {NAV_ITEMS.map((item) => {
               const active = activeSection === item.id;
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`relative py-1 text-xs font-medium tracking-wide transition ${
-                    active ? "text-amber-300" : "text-slate-300 hover:text-white"
+                  data-label={item.label}
+                  className={`nav-stable relative py-1 text-xs transition-colors duration-150 ${
+                    active
+                      ? "text-[#EAB308] font-bold"
+                      : "text-slate-300 font-medium hover:text-white hover:underline"
                   }`}
                 >
                   {item.label}
                   <span
-                    className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-amber-400 transition-transform duration-200 origin-left ${
+                    className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#EAB308] transition-transform duration-200 ease-out origin-left ${
                       active ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
@@ -278,10 +279,10 @@ export default function App() {
             href={profile.companyUrl}
             target="_blank"
             rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 hover:border-amber-400/60 hover:text-white transition"
+            className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-white hover:underline transition-colors duration-150"
           >
-            Company Site
-            <ArrowUpRight className="h-3 w-3 text-amber-400" />
+            Company site
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#EAB308]" />
           </a>
 
           <button
@@ -294,15 +295,14 @@ export default function App() {
           </button>
         </div>
 
-        {/* Hairline scroll-progress indicator */}
         <div
           aria-hidden="true"
-          className="absolute left-0 bottom-0 h-[2px] w-full origin-left bg-gradient-to-r from-amber-600 via-amber-400 to-yellow-200 pointer-events-none"
+          className="absolute left-0 bottom-0 h-[2px] w-full origin-left bg-[#EAB308] pointer-events-none"
           style={{ transform: `scaleX(${scrollProgress.toFixed(4)})` }}
         />
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-white/10 bg-[#06090D]/98 px-4 py-4 space-y-2">
+          <div className="md:hidden border-t border-white/10 bg-[#070A0F]/98 px-4 py-4 space-y-1.5">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
@@ -310,7 +310,7 @@ export default function App() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block rounded-lg px-3 py-2 text-sm ${
                   activeSection === item.id
-                    ? "bg-amber-500/15 text-amber-300"
+                    ? "bg-[#EAB308]/15 text-[#EAB308] font-semibold"
                     : "text-slate-200 hover:bg-white/5"
                 }`}
               >
@@ -321,7 +321,7 @@ export default function App() {
               href={profile.companyUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 flex items-center justify-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs font-semibold text-amber-300"
+              className="mt-2 flex items-center justify-center gap-1.5 rounded-lg border border-[#EAB308]/40 bg-[#EAB308]/10 px-4 py-2.5 text-xs font-semibold text-[#EAB308]"
             >
               Visit {profile.companyName}
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -350,20 +350,20 @@ export default function App() {
           <span>
             © {new Date().getFullYear()} {profile.fullName} · {profile.title}
           </span>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={handleReplay}
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-400 hover:text-amber-300 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-[#EAB308] hover:underline transition-colors duration-150 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              Replay Build
+              Replay build
             </button>
             <a
               href={profile.companyUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-amber-400 hover:text-amber-300"
+              className="inline-flex items-center gap-1 text-[#EAB308] hover:underline"
             >
               {profile.companyName}
               <ArrowUpRight className="h-3.5 w-3.5" />

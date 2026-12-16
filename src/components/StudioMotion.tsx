@@ -1,14 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUp, Expand, MapPin, X } from "lucide-react";
 import { FIELD_GALLERY, type FieldGalleryItem } from "../data/bundledAssets";
-
-function canUseFinePointer(): boolean {
-  if (typeof window === "undefined") return false;
-  return (
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
 
 export function StudioChrome() {
   const [showTop, setShowTop] = useState(false);
@@ -26,51 +18,31 @@ export function StudioChrome() {
   };
 
   return (
-    <>
-      <div className="grain-overlay" aria-hidden="true" />
-      <button
-        type="button"
-        onClick={scrollToTop}
-        aria-label="Back to top"
-        className={`fixed left-4 bottom-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#090D12]/90 text-amber-400 backdrop-blur-md shadow-lg transition-all duration-300 hover:border-amber-400/70 hover:text-amber-300 cursor-pointer ${
-          showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
-        }`}
-      >
-        <ArrowUp className="h-4 w-4" />
-      </button>
-    </>
-  );
-}
-
-interface SpotlightCardProps {
-  children: ReactNode;
-  className?: string;
-}
-
-export function SpotlightCard({ children, className = "" }: SpotlightCardProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
-
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!canUseFinePointer() || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    ref.current.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-    ref.current.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-  };
-
-  return (
-    <div
-      ref={ref}
-      onMouseMove={handleMove}
-      className={`spotlight-card ${className}`}
+    <button
+      type="button"
+      onClick={scrollToTop}
+      aria-label="Back to top"
+      className={`press-cta fixed left-4 bottom-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0E131B]/95 text-[#EAB308] backdrop-blur-md transition-all duration-200 ease-out hover:border-[#EAB308]/70 cursor-pointer ${
+        showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+      }`}
     >
-      <div className="relative z-10 h-full">{children}</div>
-    </div>
+      <ArrowUp className="h-4 w-4" />
+    </button>
   );
 }
 
 export function FieldPhotoAccordion() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [lightbox, setLightbox] = useState<FieldGalleryItem | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightbox]);
 
   return (
     <div>
@@ -94,39 +66,34 @@ export function FieldPhotoAccordion() {
                 loading="eager"
                 decoding="sync"
                 fetchPriority="high"
-                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
               />
               <div
-                className={`absolute inset-0 transition-opacity duration-300 ${
+                className={`absolute inset-0 transition-opacity duration-200 ease-out ${
                   expanded
-                    ? "bg-gradient-to-t from-[#06090D]/92 via-[#06090D]/25 to-transparent"
-                    : "bg-gradient-to-t from-[#06090D]/85 via-[#06090D]/45 to-[#06090D]/20"
+                    ? "bg-gradient-to-t from-[#070A0F]/92 via-[#070A0F]/25 to-transparent"
+                    : "bg-gradient-to-t from-[#070A0F]/88 via-[#070A0F]/45 to-[#070A0F]/20"
                 }`}
               />
-              <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                <span className="rounded bg-[#06090D]/80 border border-white/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-amber-300">
-                  {item.code}
-                </span>
+              <div className="absolute top-3 right-3">
                 {expanded && (
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300">
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#070A0F]/80 border border-[#EAB308]/50 text-[#EAB308]">
                     <Expand className="h-3.5 w-3.5" />
                   </span>
                 )}
               </div>
 
               <div className="absolute bottom-3.5 left-3.5 right-3.5">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-amber-400 truncate">
-                  {item.spec}
-                </p>
+                <p className="font-mono text-[11px] text-[#EAB308] truncate">{item.spec}</p>
                 <h3 className="text-lg sm:text-xl font-bold uppercase text-white leading-tight mt-0.5 truncate">
                   {item.title}
                 </h3>
                 <p
-                  className={`mt-1 inline-flex items-center gap-1 text-xs text-slate-300 transition-opacity duration-300 ${
+                  className={`mt-1 inline-flex items-center gap-1 text-xs text-slate-300 transition-opacity duration-200 ease-out ${
                     expanded ? "opacity-100" : "opacity-75 md:opacity-0"
                   }`}
                 >
-                  <MapPin className="h-3 w-3 text-amber-400" />
+                  <MapPin className="h-3 w-3 text-[#EAB308]" />
                   {item.location}
                 </p>
               </div>
@@ -141,14 +108,14 @@ export function FieldPhotoAccordion() {
           onClick={() => setLightbox(null)}
         >
           <div
-            className="relative max-w-3xl w-full rounded-2xl overflow-hidden border border-white/15 bg-[#090D12] shadow-2xl"
+            className="modal-enter control-panel relative max-w-3xl w-full rounded-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setLightbox(null)}
               aria-label="Close photo"
-              className="absolute right-3 top-3 z-10 rounded-full bg-black/75 border border-white/15 p-2 text-slate-200 hover:text-white cursor-pointer"
+              className="absolute right-3 top-3 z-10 rounded-full bg-[#070A0F]/85 border border-white/15 p-2 text-slate-200 hover:text-white cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
@@ -163,15 +130,11 @@ export function FieldPhotoAccordion() {
             </div>
             <div className="p-4 sm:p-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-amber-400">
-                  {lightbox.code} · {lightbox.spec}
-                </p>
-                <h4 className="text-xl font-bold uppercase text-white mt-0.5">
-                  {lightbox.title}
-                </h4>
+                <p className="font-mono text-xs text-[#EAB308]">{lightbox.spec}</p>
+                <h4 className="text-xl font-bold uppercase text-white mt-0.5">{lightbox.title}</h4>
               </div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-300">
-                <MapPin className="h-3.5 w-3.5 text-amber-400" />
+              <span className="inline-flex items-center gap-1.5 text-xs text-slate-300">
+                <MapPin className="h-3.5 w-3.5 text-[#EAB308]" />
                 {lightbox.location}
               </span>
             </div>

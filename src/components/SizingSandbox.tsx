@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { BatteryCharging, Check, Copy, Cpu, RotateCcw, Sliders, Sun, Zap } from "lucide-react";
+import { BatteryCharging, Check, Copy, Cpu, RotateCcw, Sun, Zap } from "lucide-react";
 import { SANDBOX_APPLIANCES } from "../data/personalData";
 
 const PRESETS: Record<string, { label: string; hours: number; qty: Record<string, number> }> = {
@@ -88,7 +88,6 @@ export function SizingSandbox() {
     const tiers = [1.5, 2.5, 3.5, 5, 8, 10, 12, 15, 20, 30];
     const inverterKva = peakWatts === 0 ? 0 : tiers.find((t) => t >= kvaRaw * 1.15) ?? 30;
 
-    // Voltage-accurate bus selection matching real solar engineering practice
     let busVoltage = 48;
     let busLabel = "48V DC";
     let phaseLabel = "1-Phase 230V Hybrid";
@@ -202,21 +201,11 @@ export function SizingSandbox() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#0D131A] overflow-hidden">
-      <div className="border-b border-slate-800 px-6 py-4 sm:px-7 flex flex-wrap items-center justify-between gap-4 bg-[#101822]">
-        <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
-            <Sliders className="h-4 w-4" />
-          </div>
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-amber-400">
-              Engineering Sandbox
-            </p>
-            <h3 className="text-base sm:text-lg font-bold text-white">
-              How I Size Hybrid Solar &amp; Inverter Systems
-            </h3>
-          </div>
-        </div>
+    <div className="control-panel rounded-2xl overflow-hidden">
+      <div className="border-b border-white/10 px-6 py-4 sm:px-7 flex flex-wrap items-center justify-between gap-4 bg-[#111722]">
+        <h3 className="text-lg sm:text-xl font-bold uppercase text-white">
+          Hybrid solar and inverter sizing
+        </h3>
 
         <div className="flex flex-wrap items-center gap-2">
           {Object.entries(PRESETS).map(([key, p]) => (
@@ -224,7 +213,7 @@ export function SizingSandbox() {
               key={key}
               type="button"
               onClick={() => applyPreset(key)}
-              className="rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-amber-500/60 hover:text-white transition cursor-pointer"
+              className="trim-label rounded-md border border-white/12 bg-[#070A0F] px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-[#EAB308]/60 hover:text-white transition-colors duration-150 cursor-pointer"
             >
               {p.label}
             </button>
@@ -233,7 +222,7 @@ export function SizingSandbox() {
             type="button"
             onClick={reset}
             aria-label="Reset sandbox"
-            className="rounded-md border border-slate-700 bg-slate-900 p-1.5 text-slate-400 hover:text-white cursor-pointer"
+            className="rounded-md border border-white/12 bg-[#070A0F] p-1.5 text-slate-400 hover:text-white transition-colors duration-150 cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
           </button>
@@ -241,20 +230,20 @@ export function SizingSandbox() {
       </div>
 
       <div className="grid lg:grid-cols-12">
-        <div className="lg:col-span-7 p-6 sm:p-7 border-b lg:border-b-0 lg:border-r border-slate-800">
-          <div className="flex items-center justify-between mb-3 text-xs font-mono text-slate-400">
-            <span>CONNECTED LOADS</span>
-            <span>QTY × WATTS</span>
+        <div className="lg:col-span-7 p-6 sm:p-7 border-b lg:border-b-0 lg:border-r border-white/10">
+          <div className="flex items-center justify-between mb-3 text-xs text-slate-400">
+            <span>Connected loads</span>
+            <span>Qty × Watts</span>
           </div>
 
-          <div className="divide-y divide-slate-800/80">
+          <div className="divide-y divide-white/8">
             {SANDBOX_APPLIANCES.map((item) => {
               const qty = quantities[item.id] ?? 0;
               return (
                 <div key={item.id} className="py-2.5 flex items-center justify-between gap-4">
                   <div>
                     <p className="text-sm font-medium text-slate-100">{item.name}</p>
-                    <p className="font-mono text-[11px] text-slate-400">
+                    <p className="font-mono text-[11px] text-slate-400 tabular-data">
                       {item.watts}W · {item.category}
                     </p>
                   </div>
@@ -262,17 +251,19 @@ export function SizingSandbox() {
                     <button
                       type="button"
                       onClick={() => updateQty(item.id, -1)}
-                      className="h-7 w-7 rounded border border-slate-700 bg-slate-900 font-mono text-sm text-slate-200 hover:border-amber-500/70 cursor-pointer"
+                      aria-label={`Decrease ${item.name}`}
+                      className="press-cta h-7 w-7 rounded border border-white/12 bg-[#070A0F] font-mono text-sm text-slate-200 hover:border-[#EAB308]/70 cursor-pointer"
                     >
                       -
                     </button>
-                    <span className="w-7 text-center font-mono text-sm font-semibold text-white">
+                    <span className="w-7 text-center font-mono text-sm font-semibold text-white tabular-data">
                       {qty}
                     </span>
                     <button
                       type="button"
                       onClick={() => updateQty(item.id, 1)}
-                      className="h-7 w-7 rounded border border-slate-700 bg-slate-900 font-mono text-sm text-slate-200 hover:border-amber-500/70 cursor-pointer"
+                      aria-label={`Increase ${item.name}`}
+                      className="press-cta h-7 w-7 rounded border border-white/12 bg-[#070A0F] font-mono text-sm text-slate-200 hover:border-[#EAB308]/70 cursor-pointer"
                     >
                       +
                     </button>
@@ -282,12 +273,12 @@ export function SizingSandbox() {
             })}
           </div>
 
-          <div className="mt-5 pt-4 border-t border-slate-800">
+          <div className="mt-5 pt-4 border-t border-white/10">
             <div className="flex items-center justify-between mb-2">
-              <label htmlFor="sandbox-hours" className="text-xs font-mono uppercase text-slate-300">
-                Autonomy Target
+              <label htmlFor="sandbox-hours" className="text-xs font-medium text-slate-300">
+                Autonomy target
               </label>
-              <span className="font-mono text-sm font-semibold text-amber-400">
+              <span className="font-mono text-sm font-semibold text-[#EAB308] tabular-data">
                 {backupHours} hours
               </span>
             </div>
@@ -299,79 +290,81 @@ export function SizingSandbox() {
               step={2}
               value={backupHours}
               onChange={(e) => setBackupHours(Number(e.target.value))}
-              className="w-full accent-amber-500 cursor-pointer"
+              className="w-full accent-[#EAB308] cursor-pointer"
             />
           </div>
         </div>
 
-        <div className="lg:col-span-5 p-6 sm:p-7 bg-[#090D12] flex flex-col justify-between">
+        <div className="lg:col-span-5 p-6 sm:p-7 bg-[#090D14] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
-                Computed Architecture
-              </p>
-              <span className="rounded bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-300">
+              <p className="text-xs font-semibold text-slate-300">Computed architecture</p>
+              <span className="trim-label rounded bg-[#EAB308]/15 border border-[#EAB308]/35 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#EAB308] tabular-data">
                 {spec.busLabel}
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3 mb-4">
-              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-                <div className="flex items-center gap-1.5 text-amber-400 text-xs mb-1">
+              <div className="control-panel rounded-xl p-3.5">
+                <div className="flex items-center gap-1.5 text-[#EAB308] text-xs mb-1">
                   <Zap className="h-3.5 w-3.5" />
-                  <span className="text-slate-400">Peak Load</span>
+                  <span className="text-slate-400">Peak load</span>
                 </div>
-                <p className="font-mono text-lg font-bold text-white">
+                <p className="font-mono text-lg font-bold text-white tabular-data">
                   {spec.peakWatts.toLocaleString()}W
                 </p>
-                <p className="font-mono text-[10px] text-slate-500">
+                <p className="font-mono text-[10px] text-slate-400 tabular-data">
                   0.78 div · {spec.avgWatts}W avg
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-                <div className="flex items-center gap-1.5 text-amber-400 text-xs mb-1">
+              <div className="control-panel rounded-xl p-3.5">
+                <div className="flex items-center gap-1.5 text-[#EAB308] text-xs mb-1">
                   <Cpu className="h-3.5 w-3.5" />
                   <span className="text-slate-400">Inverter</span>
                 </div>
-                <p className="font-mono text-lg font-bold text-white">
+                <p className="font-mono text-lg font-bold text-white tabular-data">
                   {spec.inverterKva} kVA
                 </p>
-                <p className="font-mono text-[10px] text-slate-500">{spec.phaseLabel}</p>
+                <p className="font-mono text-[10px] text-slate-400">{spec.phaseLabel}</p>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-                <div className="flex items-center gap-1.5 text-amber-400 text-xs mb-1">
+              <div className="control-panel rounded-xl p-3.5">
+                <div className="flex items-center gap-1.5 text-[#EAB308] text-xs mb-1">
                   <BatteryCharging className="h-3.5 w-3.5" />
                   <span className="text-slate-400">LiFePO4</span>
                 </div>
-                <p className="font-mono text-lg font-bold text-white">{spec.batteryKwh} kWh</p>
-                <p className="font-mono text-[10px] text-slate-500">
+                <p className="font-mono text-lg font-bold text-white tabular-data">
+                  {spec.batteryKwh} kWh
+                </p>
+                <p className="font-mono text-[10px] text-slate-400 tabular-data">
                   {spec.batteryModules} × {spec.moduleKwh} kWh
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-                <div className="flex items-center gap-1.5 text-amber-400 text-xs mb-1">
+              <div className="control-panel rounded-xl p-3.5">
+                <div className="flex items-center gap-1.5 text-[#EAB308] text-xs mb-1">
                   <Sun className="h-3.5 w-3.5" />
-                  <span className="text-slate-400">PV Array</span>
+                  <span className="text-slate-400">PV array</span>
                 </div>
-                <p className="font-mono text-lg font-bold text-white">{spec.solarKwp} kWp</p>
-                <p className="font-mono text-[10px] text-slate-500">
+                <p className="font-mono text-lg font-bold text-white tabular-data">
+                  {spec.solarKwp} kWp
+                </p>
+                <p className="font-mono text-[10px] text-slate-400 tabular-data">
                   {spec.panelCount} × 550W panels
                 </p>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 font-mono text-xs text-slate-300 space-y-1.5 mb-5">
+            <div className="control-panel rounded-xl p-3.5 font-mono text-xs text-slate-300 space-y-1.5 mb-5 tabular-data">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">DC Bus &amp; Cable</span>
-                <span className="text-amber-300 font-semibold">
+                <span className="text-slate-400 font-sans">DC bus and cable</span>
+                <span className="text-[#EAB308] font-semibold">
                   {spec.dcCurrentA}A · {spec.cableGauge}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">DC Protection</span>
+                <span className="text-slate-400 font-sans">DC protection</span>
                 <span className="text-slate-200">{spec.dcBreaker}</span>
               </div>
             </div>
@@ -381,17 +374,17 @@ export function SizingSandbox() {
             type="button"
             disabled={spec.peakWatts === 0}
             onClick={copySpec}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs font-mono uppercase tracking-wider font-semibold text-amber-300 hover:bg-amber-500/20 disabled:opacity-40 transition cursor-pointer"
+            className="press-cta trim-label w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#EAB308] px-4 py-3 text-xs font-bold text-[#070A0F] hover:bg-[#FACC15] disabled:opacity-40 cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4 text-emerald-400" />
-                Spec Copied to Clipboard
+                <Check className="h-4 w-4" />
+                Spec copied to clipboard
               </>
             ) : (
               <>
                 <Copy className="h-4 w-4" />
-                Copy Engineering Spec
+                Copy engineering spec
               </>
             )}
           </button>
