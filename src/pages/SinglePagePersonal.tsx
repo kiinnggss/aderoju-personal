@@ -75,12 +75,6 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
       >
         <section id="sp-top" className="relative overflow-hidden bg-[#070A0F] spec-grid-bg">
           <div aria-hidden="true" className="hero-shafts pointer-events-none absolute inset-0" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute -right-10 top-6 font-display text-[120px] sm:text-[190px] font-extrabold uppercase leading-none tracking-tight text-white/[0.025]"
-          >
-            230V · 50Hz
-          </div>
 
           <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-18 lg:pb-22">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -102,10 +96,10 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4">
                   <a
                     href="#sp-sandbox"
-                    className="press-cta trim-label inline-flex items-center justify-center gap-2 rounded-lg bg-[#EAB308] px-6 py-3.5 text-sm font-bold text-[#070A0F] hover:bg-[#FACC15]"
+                    className="press-cta inline-flex items-center justify-center gap-2 rounded-lg bg-[#EAB308] px-6 py-3.5 text-sm font-bold text-[#070A0F] hover:bg-[#FACC15]"
                   >
-                    Size my solar system
-                    <ArrowRight className="h-4 w-4" />
+                    <span className="trim-label">Size my solar system</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" />
                   </a>
                   <a
                     href="#sp-builds"
@@ -113,20 +107,11 @@ export function SinglePagePersonal({ circuits }: SinglePagePersonalProps) {
                   >
                     Inspect build logs
                   </a>
-                  <a
-                    href={PROFILE.companyUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-1 px-2 py-2.5 text-sm font-medium text-slate-400 hover:text-white hover:underline transition-colors duration-150"
-                  >
-                    {PROFILE.companyName}
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#EAB308]" />
-                  </a>
                 </div>
               </div>
 
               <div className="lg:col-span-5">
-                <div className="control-panel relative mx-auto max-w-[320px] sm:max-w-md lg:max-w-none rounded-2xl overflow-hidden">
+                <div className="control-panel relative mx-auto max-w-[320px] sm:max-w-md lg:max-w-none rounded-3xl overflow-hidden">
                   <img
                     src={portraitUrl}
                     alt={PROFILE.fullName}

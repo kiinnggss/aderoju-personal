@@ -35,32 +35,20 @@ export function CircuitBlock({
         </>
       )}
 
-      {(!energized || active) && (
+      {active && (
         <div
-          className={`pointer-events-none absolute top-3 right-4 z-30 inline-flex items-center gap-1.5 rounded border px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider shadow-sm ${
-            active
-              ? "border-amber-400 bg-amber-400 text-slate-950"
-              : "border-amber-500/35 bg-[#090D12]/95 text-amber-400/90"
-          }`}
+          className="pointer-events-none absolute top-3 right-4 z-30 inline-flex items-center gap-1.5 rounded border border-amber-400 bg-amber-400 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-slate-950 shadow-sm"
         >
-          <span
-            className={`h-1.5 w-1.5 rounded-full ${
-              active ? "bg-slate-950 animate-pulse" : "bg-amber-500/60"
-            }`}
-          />
-          {active
-            ? `${circuitCode} · ENERGIZING · ${voltageLabel}`
-            : `${circuitCode} · STANDBY · 0V`}
+          <span className="h-1.5 w-1.5 rounded-full bg-slate-950" />
+          {`${circuitCode} · ENERGIZING · ${voltageLabel}`}
         </div>
       )}
 
       <div
-        className={`transition-all duration-500 ease-out ${
-          energized
-            ? "opacity-100 translate-y-0 blur-0"
-            : active
-              ? "opacity-80 translate-y-0.5 blur-[0.3px]"
-              : "opacity-25 translate-y-1.5 blur-[1.2px] saturate-50"
+        className={`transition-all duration-300 ease-out ${
+          energized || active
+            ? "opacity-100 translate-y-0"
+            : "opacity-85 translate-y-0.5"
         }`}
       >
         {children}

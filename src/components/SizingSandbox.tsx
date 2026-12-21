@@ -208,16 +208,26 @@ export function SizingSandbox() {
         </h3>
 
         <div className="flex flex-wrap items-center gap-2">
-          {Object.entries(PRESETS).map(([key, p]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => applyPreset(key)}
-              className="trim-label rounded-md border border-white/12 bg-[#070A0F] px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-[#EAB308]/60 hover:text-white transition-colors duration-150 cursor-pointer"
-            >
-              {p.label}
-            </button>
-          ))}
+          {Object.entries(PRESETS).map(([key, p]) => {
+            const isActive =
+              backupHours === p.hours &&
+              SANDBOX_APPLIANCES.every((a) => (quantities[a.id] ?? 0) === (p.qty[a.id] ?? 0));
+            return (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => applyPreset(key)}
+                className={`press-cta trim-label rounded-md border px-3 py-1.5 text-xs font-medium transition-colors duration-150 cursor-pointer ${
+                  isActive
+                    ? "border-[#EAB308] bg-[#EAB308]/15 text-[#FACC15]"
+                    : "border-white/12 bg-[#070A0F] text-slate-300 hover:border-[#EAB308]/60 hover:text-white"
+                }`}
+              >
+                {p.label}
+              </button>
+            );
+          })}
           <button
             type="button"
             onClick={reset}
@@ -252,7 +262,7 @@ export function SizingSandbox() {
                       type="button"
                       onClick={() => updateQty(item.id, -1)}
                       aria-label={`Decrease ${item.name}`}
-                      className="press-cta h-7 w-7 rounded border border-white/12 bg-[#070A0F] font-mono text-sm text-slate-200 hover:border-[#EAB308]/70 cursor-pointer"
+                      className="press-cta h-9 w-9 rounded-md border border-white/12 bg-[#070A0F] font-mono text-sm text-slate-200 hover:border-[#EAB308]/70 cursor-pointer"
                     >
                       -
                     </button>
@@ -263,7 +273,7 @@ export function SizingSandbox() {
                       type="button"
                       onClick={() => updateQty(item.id, 1)}
                       aria-label={`Increase ${item.name}`}
-                      className="press-cta h-7 w-7 rounded border border-white/12 bg-[#070A0F] font-mono text-sm text-slate-200 hover:border-[#EAB308]/70 cursor-pointer"
+                      className="press-cta h-9 w-9 rounded-md border border-white/12 bg-[#070A0F] font-mono text-sm text-slate-200 hover:border-[#EAB308]/70 cursor-pointer"
                     >
                       +
                     </button>
